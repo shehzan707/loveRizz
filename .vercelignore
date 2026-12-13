@@ -1,0 +1,15 @@
+.gift-data
+.git
+.lovable
+.output
+.tanstack
+.nitro
+.railway
+node_modules
+*.local
+*.zip
+*.log
+.env*
+.dev.vars
+bun.lock
+bunfig.toml

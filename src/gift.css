@@ -1,0 +1,554 @@
+.experience {
+  --paper: #fcf2e7;
+  --hand: var(--script);
+  --petal: none;
+  position: relative;
+  isolation: isolate;
+  overflow: auto;
+  height: 100dvh;
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse at 50% 20%, #fff9ed, transparent 78%),
+    linear-gradient(var(--paper), #f1d6bf);
+  color: var(--wine);
+  text-align: center;
+  font: 500 clamp(23px, 2.25vw, 33px)/1.3 var(--hand);
+  overflow-wrap: anywhere;
+}
+.experience.classic {
+  --hand: "EB Garamond", serif;
+}
+.theme1 {
+  --petal: saturate(0.17) brightness(1.26);
+  --paper: #faf9ed;
+}
+.theme2 {
+  --petal: hue-rotate(295deg);
+  --paper: #f9eefa;
+}
+.theme3 {
+  --petal: hue-rotate(20deg);
+  --paper: #ffe8df;
+}
+.theme4 {
+  --petal: saturate(1.6) brightness(0.85);
+  --paper: #ffdedc;
+}
+.ivory {
+  --gift-pink-light: #fffaf1;
+  --gift-side-light: #fdf2da;
+  --gift-side-deep: #eacdb0;
+  --gift-pink-deep: #ffefdf;
+}
+.scene {
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 70px 6cqw;
+  animation: rise 0.72s ease-out;
+  overflow: hidden;
+}
+.scene > * {
+  max-width: 100%;
+}
+.scene h1,
+.scene h2,
+.scene p,
+.letter,
+.scrap button,
+.cake,
+.reasons button {
+  white-space: pre-wrap;
+}
+.scene h1 {
+  font: 500 clamp(46px, 7cqw, 92px)/1.07 var(--hand);
+  max-width: min(100%, 950px);
+}
+.scene h2 {
+  font: 500 clamp(34px, 4.1cqw, 60px)/1.15 var(--hand);
+}
+.scene p {
+  max-width: min(100%, 740px);
+}
+.scene .art {
+  width: min(48cqw, 220px);
+  animation: float 5s ease-in-out infinite;
+}
+.scene small {
+  display: block;
+  font: 500 21px var(--script);
+  color: #8f5954;
+  margin-top: 9px;
+}
+.experience.gift,
+.experience.bloom {
+  background: var(--paper);
+}
+.present {
+  margin-top: -30px;
+}
+.present h1 {
+  font-size: clamp(39px, 5cqw, 62px);
+}
+.present small {
+  margin-top: 22px;
+}
+.gift-illustration {
+  display: block;
+  width: min(83cqw, 400px, 49vh);
+  margin: 0 auto 30px;
+  overflow: visible;
+  filter: drop-shadow(0 10px 16px #a5485224);
+  animation: float 4s ease-in-out infinite;
+  transition: scale 0.4s;
+}
+.present:hover svg {
+  scale: 1.05;
+}
+.gift-illustration g {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.bloom .present {
+  animation: vanish 1.5s both;
+}
+.bloom .gift-illustration {
+  filter: drop-shadow(0 -24px 30px #ffcf64);
+}
+.bloom .lid,
+.bloom .bow {
+  animation: lift 1s 0.15s ease-in both;
+}
+.bloom .bow {
+  animation-delay: 0s;
+}
+@keyframes lift {
+  40% {
+    transform: rotate(-10deg) scale(1.12);
+  }
+  100% {
+    transform: translate(40px, -140px) rotate(24deg);
+    opacity: 0;
+  }
+}
+@keyframes vanish {
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+.tulip {
+  display: block;
+  background-image: url(/tulips.webp);
+  width: 100%;
+  mix-blend-mode: normal;
+  filter: var(--petal);
+}
+.scene > .bloom {
+  background: transparent;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: vanish 1.45s 3.4s forwards;
+  container-type: size;
+}
+.scene > .bloom > div {
+  position: absolute;
+  min-width: 30cqh;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  animation: flower 1.25s cubic-bezier(0.18, 0.69, 0.24, 1) both;
+}
+.scene > .bloom > div .tulip {
+  mask-image: linear-gradient(#000 78%, transparent 97%);
+  filter: var(--petal) drop-shadow(0 6px 9px #76334b33);
+}
+@keyframes flower {
+  0% {
+    opacity: 0;
+    transform: translateY(25%) rotate(-24deg) scale(0.04, 0.19);
+  }
+  42% {
+    opacity: 1;
+  }
+  78% {
+    transform: scale(1.06, 1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.exitDemo,
+.sound,
+.skip,
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #fffaf3e8;
+  border: 1px solid #edd8c6;
+  color: var(--wine);
+  font:
+    550 14px "DM Sans Variable",
+    sans-serif;
+  border-radius: 40px;
+  padding: 11px 17px;
+}
+.exitDemo,
+.sound,
+.skip {
+  position: absolute;
+  z-index: 3;
+  top: max(18px, env(safe-area-inset-top));
+  left: 18px;
+}
+.player {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 0;
+}
+.sound {
+  left: auto;
+  right: 16px;
+}
+.sound svg {
+  width: 18px;
+  height: 18px;
+}
+.skip {
+  top: auto;
+  bottom: 18px;
+  left: auto;
+  right: 18px;
+}
+.corner {
+  position: absolute;
+  z-index: -1;
+  left: -4cqw;
+  top: -3cqw;
+  width: min(24cqw, 275px);
+  height: min(24cqw, 275px);
+  rotate: 146deg;
+}
+.corner.second {
+  inset: auto -4cqw -4cqw auto;
+  rotate: -34deg;
+}
+.corner span {
+  mask-image: linear-gradient(black 76%, transparent 98%);
+  position: absolute;
+  width: 62%;
+  animation: float 5s ease-in-out infinite;
+  left: 14%;
+  top: 5%;
+  filter: var(--petal) drop-shadow(0 10px 8px #532f252f);
+}
+.corner span:nth-child(2) {
+  left: 45%;
+  top: 32%;
+  rotate: 32deg;
+  animation-delay: -2s;
+}
+.corner span:last-child {
+  left: -15%;
+  top: 42%;
+  rotate: -25deg;
+}
+.heart-lock {
+  width: 84px;
+  margin: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 6px #75264226);
+}
+.scene > .heart-lock {
+  margin: 0 auto;
+}
+.reveal {
+  display: block;
+  font-size: clamp(23px, 2.5cqw, 32px);
+}
+.reveal svg {
+  margin-bottom: 15px;
+  transition: scale 0.3s;
+}
+.reveal:hover svg {
+  scale: 1.12;
+}
+.dots {
+  display: flex;
+  gap: 16px;
+  margin: 4px auto 10px;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 24px;
+}
+.keypad button {
+  width: clamp(48px, 7.6vh, 66px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff9efbb;
+  border: 1px solid #c78886;
+  font: 500 30px var(--hand);
+  box-shadow: 0 3px 5px #9d70621c;
+}
+.keypad button:hover {
+  background: #f8d5d1;
+}
+.shake {
+  animation: shake 0.34s;
+}
+@keyframes shake {
+  25%,
+  75% {
+    translate: 6px;
+  }
+  50% {
+    translate: -6px;
+  }
+}
+.unlocked .heart-lock path:first-child {
+  transform-origin: 35px 50px;
+  transform: rotate(-32deg);
+  transition: transform 0.35s;
+  animation: unlock 0.5s;
+}
+@keyframes unlock {
+  from {
+    transform: rotate(0);
+  }
+}
+.unlocked .dots,
+.unlocked h2 {
+  color: #477447;
+}
+.petals {
+  display: flex;
+  position: absolute;
+  gap: 6cqw;
+}
+.petals i {
+  width: 20px;
+  height: 29px;
+  background: #e7989d;
+  border-radius: 75% 0 70% 40%;
+  animation: rain 1s both;
+}
+.petals i:nth-child(even) {
+  animation-delay: 0.15s;
+  rotate: 14deg;
+}
+@keyframes rain {
+  from {
+    transform: translateY(-180px) rotate(10deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(200px) rotate(230deg);
+    opacity: 0;
+  }
+}
+.wreath {
+  position: relative;
+  width: 185px;
+  height: 185px;
+  animation: spin 9s linear infinite;
+  margin: 50px auto;
+}
+.wreath div {
+  position: absolute;
+  left: 64px;
+  width: 57px;
+  transform-origin: 50% 92px;
+}
+.wreath span {
+  animation: flower 1.2s both;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.scrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 34px 24px;
+  max-width: 1050px;
+  margin: 30px 0;
+}
+.scrap button,
+.letter {
+  background: #fffdfa;
+  box-shadow:
+    0 13px 28px #54271824,
+    0 2px 4px #54271812;
+  padding: 13px 13px 24px;
+  rotate: -4deg;
+  max-width: 100%;
+  width: min(260px, 70cqw);
+  animation: rise 0.7s both;
+  font: 500 24px/1.2 var(--script);
+}
+.scrap button:nth-child(even) {
+  rotate: 4deg;
+  width: min(290px, 72cqw);
+}
+.scrap button:hover {
+  transform: translateY(-7px);
+  rotate: 0deg;
+}
+.scrap img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+.scrap.timeline {
+  flex-direction: column;
+}
+.viewer {
+  position: fixed;
+  margin: auto;
+  color: white;
+  background: transparent;
+  overflow: auto;
+  max-width: 98vw;
+  max-height: 96dvh;
+}
+.viewer::backdrop {
+  background: #230e17ed;
+}
+.viewer img {
+  display: block;
+  max-height: 74dvh;
+  max-width: 92vw;
+  object-fit: contain;
+  touch-action: pinch-zoom;
+}
+.viewer button {
+  padding: 12px;
+}
+.viewer button:first-child {
+  display: block;
+  margin-left: auto;
+}
+.envelope {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.envelope .art {
+  width: 190px;
+}
+.letter {
+  background: linear-gradient(110deg, #fff9ed, #faf0d9);
+  border: 1px solid #e4cba9;
+  text-align: left;
+  rotate: -1deg;
+  width: min(720px, 91cqw);
+  padding: clamp(24px, 5cqw, 65px);
+  min-height: 280px;
+  font: 500 clamp(25px, 2.2cqw, 33px)/1.5 var(--hand);
+  animation: unfold 0.85s both;
+  transform-origin: top;
+}
+.letter .note {
+  margin: 0 0 18px auto;
+}
+.letter p {
+  margin-top: 28px;
+  text-align: right;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(-70deg);
+  }
+}
+.next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.scene video {
+  max-height: 64dvh;
+  max-width: min(90cqw, 880px);
+  border: 10px solid #fffaf2;
+  box-shadow: 0 10px 30px #562f3938;
+  border-radius: 10px;
+}
+.cake .art {
+  display: block;
+  margin: auto;
+}
+.cake.out .art {
+  clip-path: inset(19% 0 0);
+}
+.cake .tulip {
+  display: block;
+  margin: 0 auto;
+  width: 64px;
+  animation: flower 0.8s;
+}
+.reasons button {
+  display: inline-grid;
+  place-items: center;
+  width: 150px;
+  max-width: 100%;
+  padding: 16px 8px;
+  background: #fff7eb;
+  border: 1px solid #eccab2;
+  margin: 10px;
+  font-size: 22px;
+  vertical-align: middle;
+  min-height: 155px;
+}
+.reasons .tulip {
+  width: 78px;
+}
+.bouquet button {
+  width: min(16cqw, 110px);
+  transition: scale 0.7s;
+}
+.bouquet .grown {
+  scale: 1.25;
+}
+.gentle * {
+  animation-iteration-count: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}

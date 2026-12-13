@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /gift/
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /edit/
+Disallow: /share/
